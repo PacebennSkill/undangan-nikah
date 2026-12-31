@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin — Undangan Nikah</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2C2C2C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232C2C2C'/%3E%3Cpath d='M16 5v22M10 11h12' stroke='%23C5A059' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/admin.css">
+<script src="js/config.js"></script>
+</head>
+<body class="admin">
+
+<!-- ===== LOGIN ===== -->
+<div class="login-wrap" id="loginView" hidden>
+  <form class="login-card" id="loginForm" autocomplete="on" novalidate>
+    <div class="crest" aria-hidden="true">B&amp;M</div>
+    <h1>Panel Admin</h1>
+    <p class="sub">Masuk untuk mengelola undangan pernikahan</p>
+    <label class="field"><span class="lbl">Username</span><input class="input" id="lUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="field"><span class="lbl">Kata sandi</span>
+      <span class="pw"><input class="input" id="lPass" name="password" type="password" autocomplete="current-password" required><button type="button" id="lEye" aria-label="Tampilkan sandi"></button></span>
+    </label>
+    <p class="err-text" id="lErr" role="alert"></p>
+    <button class="btn btn-primary" id="lBtn" type="submit">Masuk</button>
+    <p class="login-foot" id="lFoot">Sandi awal tercetak sekali di Log editor Apps Script saat <code class="k">setupDatabase</code>.</p>
+  </form>
+</div>
+
+<!-- ===== APLIKASI ===== -->
+<div class="admin-app" id="app" hidden>
+  <aside class="sidebar" id="sidebar" aria-label="Menu utama">
+    <div class="brand"><span class="mono">B&amp;M</span><div><b>Undangan Nikah</b><small>Catholic Edition</small></div></div>
+    <nav class="nav" id="nav">
+      <a href="#/dashboard" data-v="dashboard"><i data-ic="dashboard"></i><span>Dashboard</span></a>
+      <a href="#/undangan" data-v="undangan"><i data-ic="edit_note"></i><span>Edit Undangan</span></a>
+      <a href="#/tamu" data-v="tamu"><i data-ic="users"></i><span>Daftar Tamu</span></a>
+      <a href="#/galeri" data-v="galeri"><i data-ic="gallery"></i><span>Galeri &amp; Amplop</span></a>
+      <a href="#/rsvp" data-v="rsvp"><i data-ic="chart"></i><span>Laporan RSVP</span></a>
+      <a href="#/notif" data-v="notif"><i data-ic="chat"></i><span>Notifikasi WA</span><b class="cnt" id="cntAntri" hidden></b></a>
+      <a href="#/pengaturan" data-v="pengaturan"><i data-ic="settings"></i><span>Pengaturan</span></a>
+      <a href="./" target="_blank" rel="noopener" id="navPreview"><i data-ic="eye"></i><span>Lihat Pratinjau</span></a>
+    </nav>
+    <div class="nav-bottom"><button type="button" id="btnLogout"><i data-ic="logout"></i><span>Logout</span></button></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="burger" id="burger" type="button" aria-label="Buka menu"><i data-ic="menu"></i></button>
+      <h1 id="pageTitle" class="serif">Dashboard</h1>
+      <span class="sync" id="syncDot" title="Status sinkronisasi data"><i></i><span id="syncTxt">Tersinkron</span></span>
+      <a class="btn btn-primary btn-pill btn-sm btn-pub" id="btnPub" href="./" target="_blank" rel="noopener"><i data-ic="external"></i><span>Buka Undangan Publik</span></a>
+      <div class="who"><span class="av" id="whoAv">A</span><div><b id="whoNm">Admin</b><small>Pengelola Undangan</small></div></div>
+    </header>
+
+    <main class="content" id="content">
+      <section class="view" id="v-dashboard" hidden></section>
+      <section class="view" id="v-undangan" hidden></section>
+      <section class="view" id="v-tamu" hidden></section>
+      <section class="view" id="v-galeri" hidden></section>
+      <section class="view" id="v-rsvp" hidden></section>
+      <section class="view" id="v-notif" hidden></section>
+      <section class="view" id="v-pengaturan" hidden></section>
+    </main>
+    <footer class="foot">Benediktus Mite Wae, SKM</footer>
+  </div>
+</div>
+<div id="modalRoot"></div>
+
+<script src="js/icons.js"></script>
+<script src="js/api.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/admin-core.js"></script>
+<script src="js/admin-dash.js"></script>
+<script src="js/admin-tamu.js"></script>
+<script src="js/admin-media.js"></script>
+<script src="js/admin-rsvp.js"></script>
+<script src="js/admin-sistem.js"></script>
+<script>A.start();</script>
+</body>
+</html>

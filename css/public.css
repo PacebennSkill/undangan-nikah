@@ -1,6 +1,6 @@
 /* public.css — Halaman undangan tamu (mobile-first, kolom editorial 520px) */
 body { min-height: 100dvh; }
-body.locked { overflow: hidden; }
+/* Cover terkunci TIDAK lagi mengunci scroll: di layar pendek tombol "Buka Undangan" bisa berada di bawah lipatan. */
 body.locked .after-cover, body.locked .foot { display: none; }
 @media (min-width: 600px) { body { background: linear-gradient(180deg, #f3efe8, #ece6db); } .col { box-shadow: 0 0 0 1px var(--linen), 0 20px 60px rgba(44, 44, 44, .08); } }
 

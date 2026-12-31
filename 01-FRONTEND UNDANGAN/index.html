@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undangan Sakramen Perkawinan</title>
+<meta name="description" content="Dengan penuh syukur, kami mengundang Bapak/Ibu/Saudara/i pada perayaan Sakramen Perkawinan kami.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF9F6">
+<!-- Pratinjau tautan WhatsApp memakai tag di bawah (halaman statis). Ubah judul/deskripsi/gambar sesuai pasangan Anda. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Undangan Sakramen Perkawinan">
+<meta property="og:description" content="Kami mengundang Anda pada perayaan Sakramen Perkawinan kami. Buka untuk melihat detail acara.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FAF9F6'/%3E%3Cpath d='M16 5v22M10 11h12' stroke='%23C5A059' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/public.css">
+<script src="js/config.js"></script>
+<script>
+/* Mulai mengambil data SEBELUM sisa skrip dimuat -> menghemat ratusan milidetik */
+(function () {
+  var u = String(window.GAS_URL || '').trim();
+  if (!u) return;
+  try { window.__pub = fetch(u + '?action=public').then(function (r) { return r.json(); }).catch(function () { return null; }); } catch (e) {}
+})();
+</script>
+</head>
+<body class="locked">
+<main class="col" id="app">
+
+  <!-- 1. COVER -->
+  <section class="cover" id="cover">
+    <div class="botanical tr" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><path d="M118 4C95 15 72 35 58 62M98 18C85 20 75 28 70 38M108 38C95 40 84 48 78 58M82 6C75 18 72 30 74 42" stroke="currentColor" stroke-linecap="round" stroke-width="1.2"/></svg></div>
+    <div class="botanical bl" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><path d="M2 116C25 105 48 85 62 58M22 102C35 100 45 92 50 82M12 82C25 80 36 72 42 62M38 114C45 102 48 90 46 78" stroke="currentColor" stroke-linecap="round" stroke-width="1.2"/></svg></div>
+
+    <div class="crest" aria-hidden="true"><span class="serif ini" id="iniA">B</span><span class="serif amp">&amp;</span><span class="serif ini" id="iniB">M</span></div>
+    <p class="eyebrow">Sakramen Perkawinan</p>
+    <h1 class="cname serif sk" id="cvPria">Benediktus</h1>
+    <span class="serif amp-big" aria-hidden="true">&amp;</span>
+    <h1 class="cname serif sk" id="cvWanita">Maria</h1>
+    <div class="datebar" id="cvDate"><span class="sk">00</span><i></i><span class="sk">BULAN</span><i></i><span class="sk">0000</span></div>
+
+    <figure class="hero" id="hero" hidden>
+      <img id="heroImg" alt="Foto kedua mempelai" decoding="async" fetchpriority="high">
+      <div class="fade"></div>
+    </figure>
+    <div class="hero ornament" id="heroOrn" aria-hidden="true">
+      <i data-ic="cross"></i>
+      <div class="fade"></div>
+    </div>
+
+    <div class="guest-pill"><i data-ic="mail"></i><span>Kepada Yth: <strong id="guestName">Bapak/Ibu/Saudara/i</strong></span></div>
+    <button class="btn btn-primary open-btn" id="btnOpen" type="button" disabled><span>Buka Undangan</span><i data-ic="chevron_down"></i></button>
+    <p class="load-err" id="loadErr" hidden>Undangan belum dapat dimuat. Periksa koneksi internet Anda.<br><button class="btn btn-outline btn-sm" type="button" onclick="location.reload()">Muat ulang</button></p>
+  </section>
+
+  <div class="after-cover" id="afterCover">
+
+    <div class="hr"></div>
+
+    <!-- 2. AYAT, PEMBUKA, PLAYER -->
+    <section class="sec" id="verse">
+      <i data-ic="sparkle" class="gold lg"></i>
+      <blockquote class="verse serif" id="verseText"></blockquote>
+      <p class="eyebrow" id="verseRef"></p>
+      <p class="opening" id="openText"></p>
+
+      <div class="player" id="player" hidden>
+        <div class="player-top">
+          <div class="player-left">
+            <button class="round gold" id="btnPlay" type="button" aria-label="Putar atau jeda musik"><i data-ic="play"></i></button>
+            <div class="player-meta"><p class="t1">Instrumen Rohani / Liturgi</p><p class="t2" id="trackTitle">—</p></div>
+          </div>
+          <div class="player-nav">
+            <button class="round ghost" id="btnPrev" type="button" aria-label="Lagu sebelumnya"><i data-ic="skip_prev"></i></button>
+            <button class="round ghost" id="btnNext" type="button" aria-label="Lagu berikutnya"><i data-ic="skip_next"></i></button>
+          </div>
+        </div>
+        <div class="player-bar"><span id="tCur">0:00</span><div class="track" id="track" role="progressbar" aria-label="Posisi lagu"><div class="fill" id="trackFill"></div></div><span id="tDur">0:00</span></div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- 3. MEMPELAI -->
+    <section class="sec" id="couple">
+      <p class="eyebrow">Mempelai</p>
+      <h2 class="h-md serif">Yang Akan Dipersatukan</h2>
+      <div class="person"><h3 class="serif" id="fullPria"></h3><p id="ortuPria"></p></div>
+      <div class="serif amp-mid" aria-hidden="true">&amp;</div>
+      <div class="person"><h3 class="serif" id="fullWanita"></h3><p id="ortuWanita"></p></div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- 4. ACARA -->
+    <section class="sec stack" id="events">
+      <div class="card">
+        <div class="icon-circle"><i data-ic="church"></i></div>
+        <h2 class="h-sm serif up">Misa Kudus / Pemberkatan Perkawinan</h2>
+        <p class="when" id="misaWhen"></p>
+        <div class="where"><p class="strong" id="misaGereja"></p><p id="misaPastor"></p><p id="misaAlamat"></p></div>
+        <a class="btn btn-soft label-sm" id="misaMap" target="_blank" rel="noopener noreferrer" hidden><i data-ic="pin" class="gold"></i><span>Lihat Lokasi</span></a>
+      </div>
+      <div class="card" id="resepsiCard">
+        <div class="icon-circle"><i data-ic="glass"></i></div>
+        <h2 class="h-sm serif up">Resepsi Pernikahan</h2>
+        <p class="when" id="resWhen"></p>
+        <div class="where"><p class="strong" id="resTempat"></p><p id="resAlamat"></p></div>
+        <a class="btn btn-soft label-sm" id="resMap" target="_blank" rel="noopener noreferrer" hidden><i data-ic="pin" class="gold"></i><span>Lihat Lokasi</span></a>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- 5. COUNTDOWN & TIMELINE -->
+    <section class="sec" id="timeline">
+      <p class="eyebrow">Menuju Hari Bahagia</p>
+      <h2 class="h-md serif">Rangkaian Acara</h2>
+      <div class="cd" id="cd">
+        <div><b id="cdD">00</b><span>Hari</span></div>
+        <div><b id="cdH">00</b><span>Jam</span></div>
+        <div><b id="cdM">00</b><span>Menit</span></div>
+        <div><b id="cdS" class="gold">00</b><span>Detik</span></div>
+      </div>
+      <p class="cd-done" id="cdDone" hidden>Hari bahagia telah tiba. Mohon doa restu Anda 🙏</p>
+      <button class="btn btn-gold-outline btn-sm cal-btn" id="btnCal" type="button"><i data-ic="calendar_plus"></i><span>Simpan ke Kalender</span></button>
+      <ol class="tl" id="tl"></ol>
+    </section>
+
+    <!-- 6. GALERI -->
+    <section class="sec" id="gallerySec" hidden>
+      <div class="hr in"></div>
+      <p class="eyebrow">Momen Bahagia</p>
+      <h2 class="h-md serif">Galeri Foto</h2>
+      <div class="gal" id="gal"></div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- 7. DRESS CODE -->
+    <section class="sec" id="dresscode">
+      <p class="eyebrow">Panduan Tamu</p>
+      <h2 class="h-md serif">Dress Code &amp; Tata Tertib</h2>
+      <div class="swatches" id="swatches"></div>
+      <div class="rules" id="rules"></div>
+    </section>
+
+    <!-- 8. AMPLOP DIGITAL -->
+    <section class="sec gift" id="giftSec" hidden>
+      <div class="icon-circle white"><i data-ic="gift"></i></div>
+      <h2 class="h-md serif">Amplop Digital</h2>
+      <p class="lead" id="giftText"></p>
+      <div class="stack" id="gifts"></div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section class="sec" id="rsvp">
+      <p class="eyebrow">Konfirmasi Kehadiran</p>
+      <h2 class="h-md serif">RSVP &amp; Ucapan Doa</h2>
+      <div class="rsvp-done" id="rsvpDone" hidden><i data-ic="check_circle"></i><div><b>Terima kasih, konfirmasi Anda tercatat.</b><span id="rsvpDoneInfo"></span></div></div>
+      <form class="card form" id="rsvpForm" novalidate autocomplete="off">
+        <label class="field"><span class="lbl">Nama Tamu</span><input class="input" id="fNama" maxlength="80" placeholder="Masukkan nama lengkap Anda" required></label>
+        <div class="grid2">
+          <label class="field"><span class="lbl">Kehadiran</span><select class="select" id="fStatus"><option value="Hadir">Hadir</option><option value="Tidak Hadir">Tidak Hadir</option></select></label>
+          <label class="field"><span class="lbl">Jumlah Tamu</span><select class="select" id="fJumlah"></select></label>
+        </div>
+        <label class="field"><span class="lbl">Ucapan &amp; Doa</span><textarea class="textarea" id="fUcapan" rows="3" maxlength="600" placeholder="Tuliskan doa restu untuk kedua mempelai..." required></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website<input id="fWeb" tabindex="-1" autocomplete="off"></label></div>
+        <p class="err-text" id="rsvpErr" role="alert"></p>
+        <button class="btn btn-primary" id="btnKirim" type="submit">KIRIM KONFIRMASI</button>
+      </form>
+      <div class="wishes" id="wishes"></div>
+      <button class="btn btn-outline btn-sm" id="btnMore" type="button" hidden>Tampilkan lebih banyak</button>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section class="sec closing">
+      <figure class="hero small" id="heroEnd" hidden><img id="endImg" alt="" loading="lazy" decoding="async"><div class="fade"></div></figure>
+      <h2 class="serif h-lg">TERIMA KASIH</h2>
+      <p class="muted">Atas doa restu dan kehadiran Bapak/Ibu/Saudara/i.</p>
+      <p class="blessing serif">Berkah Dalem</p>
+    </section>
+  </div>
+
+  <footer class="foot"><p>Benediktus Mite Wae, SKM</p></footer>
+</main>
+
+<button class="fab" id="fab" type="button" aria-label="Putar atau jeda musik" hidden><i data-ic="volume"></i></button>
+
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Galeri foto">
+  <button class="lb-x" id="lbX" type="button" aria-label="Tutup"><i data-ic="close"></i></button>
+  <button class="lb-nav l" id="lbP" type="button" aria-label="Foto sebelumnya"><i data-ic="chevron_left"></i></button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav r" id="lbN" type="button" aria-label="Foto berikutnya"><i data-ic="chevron_right"></i></button>
+  <p id="lbCap"></p>
+</div>
+<div class="demo-ribbon" id="demoRibbon" hidden>MODE DEMO · data contoh</div>
+
+<script src="js/icons.js"></script>
+<script src="js/api.js"></script>
+<script src="js/demo-data.js"></script>
+<script src="js/public.js"></script>
+</body>
+</html>

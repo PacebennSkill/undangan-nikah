@@ -117,13 +117,39 @@
   }
   var VARS = [['nama', 'Nama tamu'], ['link', 'Tautan'], ['mempelai', 'Mempelai'], ['tanggal', 'Tanggal'], ['waktu', 'Waktu'], ['gereja', 'Gereja'], ['alamat', 'Alamat'], ['resepsi', 'Resepsi']];
 
+  /* ---------- latar halaman tamu (pilihan langsung tersimpan) ---------- */
+  var LATAR = [['klasik', 'Polos'], ['gradasi', 'Gradasi'], ['bunga', 'Botani'], ['damask', 'Damask'], ['salib', 'Salib']];
+  function kartuLatar() {
+    var on = (S.sistem && S.sistem.TEMA_LATAR) || 'klasik';
+    return '<div class="card card-pad"><div class="card-h"><div><h2>Latar Undangan</h2><p>Latar halaman tamu. Pilihan langsung tersimpan dan tampil di halaman tamu.</p></div></div>' +
+      '<div class="latar-grid" role="group" aria-label="Pilihan latar undangan">' + LATAR.map(function (x) {
+        return '<button class="latar-opt' + (x[0] === on ? ' on' : '') + '" type="button" data-latar="' + x[0] + '" aria-pressed="' + (x[0] === on) + '">' +
+          '<span class="lt-prev" data-latar="' + x[0] + '" aria-hidden="true"></span><span class="lt-nama">' + x[1] + '</span></button>';
+      }).join('') + '</div></div>';
+  }
+  function tandaiLatar(kunci) {
+    document.querySelectorAll('.latar-opt').forEach(function (x) {
+      var aktif = x.getAttribute('data-latar') === kunci; x.classList.toggle('on', aktif); x.setAttribute('aria-pressed', aktif);
+    });
+  }
+  function pilihLatar(b) {
+    var kunci = b.getAttribute('data-latar'), lama = (S.sistem && S.sistem.TEMA_LATAR) || 'klasik';
+    if (kunci === lama) return;
+    tandaiLatar(kunci);
+    A.opt({ scopes: ['sistem'],
+      apply: function () { S.sistem = S.sistem || {}; S.sistem.TEMA_LATAR = kunci; },
+      call: function () { return A.call('tampilanSimpan', { latar: kunci }); },
+      ok: function (r) { if (r.data && r.data.sistem) S.sistem = r.data.sistem; },
+      msg: 'Latar undangan diperbarui.' }).catch(function () { tandaiLatar(lama); });
+  }
+
   function bentuk(el) {
     draft = JSON.parse(JSON.stringify(S.cfg));
     ['musik', 'susunan_acara', 'dresscode', 'tata_tertib'].forEach(function (k) { if (!Array.isArray(draft[k])) draft[k] = []; });
     V.dirtyForm = false;
     el.innerHTML =
       '<div class="stack">' +
-      '<div class="card card-pad"><div class="card-h"><div><h2>Mempelai</h2><p>Nama lengkap, nama panggilan di sampul, dan orang tua.</p></div>' +
+      kartuLatar() + '<div class="card card-pad"><div class="card-h"><div><h2>Mempelai</h2><p>Nama lengkap, nama panggilan di sampul, dan orang tua.</p></div>' +
       '<label class="row" style="gap:8px">Undangan aktif <span class="sw"><input type="checkbox" id="f_aktif"' + (draft.status_aktif !== 'TIDAK' ? ' checked' : '') + '><i></i></span></label></div><div class="fgrid">' +
       inp('nama_mempelai_pria', 'Nama lengkap mempelai pria', { max: 120 }) + inp('panggilan_pria', 'Nama panggilan pria (sampul)', { max: 30, ph: 'Benediktus' }) +
       inp('orang_tua_pria', 'Orang tua mempelai pria', { max: 200, full: true, ph: 'Putra dari Bpk. … & Ibu …' }) +
@@ -201,6 +227,7 @@
       } else if (b.hasAttribute('data-up')) { unggahFoto(b); }
       else if (b.hasAttribute('data-rm')) { draft[b.getAttribute('data-rm')] = ''; kotor(); gantiFoto(b.getAttribute('data-rm')); }
       else if (b.hasAttribute('data-upm')) { unggahMusik(b); }
+      else if (b.hasAttribute('data-latar')) { pilihLatar(b); }
       else if (b.id === 'btnBatal') { V.dirtyForm = false; A.rerender('undangan'); }
       else if (b.id === 'btnSimpan') { simpan(b); }
     });

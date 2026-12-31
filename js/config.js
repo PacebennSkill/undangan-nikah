@@ -1,4 +1,1 @@
-/* Satu-satunya nilai konfigurasi frontend (aturan R11: tidak ada rahasia di sini).
- * Tempel URL Web App Apps Script (berakhiran /exec) di antara tanda kutip.
- * Dibiarkan kosong => halaman tampil dengan DATA CONTOH (mode demo, tanpa server). */
-window.GAS_URL = '';
+https://script.google.com/macros/s/AKfycbzGv09YFgNeeyTYLQEcdZjhIaoSx2FgtXsKXxh_U6mJZILzK2J3WnKL_Ua6lRQgpQR1/exec

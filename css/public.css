@@ -37,6 +37,21 @@ body.locked .datebar { margin-bottom: 18px; }
 body.locked .hero img { height: min(380px, 38dvh); }
 .hero.ornament { height: 200px; background: radial-gradient(circle at 50% 38%, #fffdf8 0%, var(--champagne) 70%); border: 1px solid var(--linen); display: flex; align-items: center; justify-content: center; color: var(--gold); }
 body.locked .hero.ornament { height: min(200px, 22dvh); }
+/* Layar pendek (saat cover terkunci): cover dipadatkan agar tombol "Buka Undangan" langsung terlihat tanpa digulir */
+@media (max-height: 760px) {
+  body.locked .hero img { height: min(380px, 26dvh); }
+  body.locked .hero.ornament { height: min(200px, 16dvh); }
+  body.locked .hero { margin-bottom: 18px; }
+  body.locked .crest { width: 68px; height: 96px; margin-bottom: 12px; }
+  body.locked .cover { padding-top: 20px; padding-bottom: 20px; }
+  body.locked .cname { font-size: 28px; line-height: 36px; }
+  body.locked .datebar { margin: 10px 0 14px; }
+  body.locked .guest-pill { margin-bottom: 12px; }
+}
+/* Layar sangat pendek (HP landscape): foto dan ornamen disembunyikan saat cover terkunci */
+@media (max-height: 520px) {
+  body.locked .hero, body.locked .crest, body.locked .eyebrow, body.locked .botanical { display: none; }
+}
 .hero.ornament .ic { width: 56px; height: 56px; stroke-width: 1; }
 .hero .fade { position: absolute; inset: auto 0 0 0; height: 110px; background: linear-gradient(to top, var(--ivory), rgba(250, 249, 246, .8), transparent); }
 .hero.ornament .fade { display: none; }
@@ -168,7 +183,7 @@ body.locked .hero.ornament { height: min(200px, 22dvh); }
 .closing .hero { margin-bottom: 24px; }
 .closing .muted { font-size: 12px; margin: 4px 0 20px; }
 .blessing { font-size: 22px; font-style: italic; color: var(--gold); }
-.foot { display: flex; justify-content: center; padding: 16px 24px 28px; font-size: 12px; color: var(--taupe); }
+.foot { display: flex; justify-content: center; padding: 16px 24px 28px; font-size: 10px; font-style: italic; color: var(--taupe); }
 
 /* FAB musik */
 .fab { position: fixed; z-index: 50; right: max(16px, calc(50% - 260px + 16px)); bottom: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: #fff; border: 0; box-shadow: 0 6px 20px rgba(158, 123, 58, .4); display: flex; align-items: center; justify-content: center; }

@@ -28,8 +28,6 @@
 
   function renderStatic(s) {
     var c = s.cfg; S.cfg = c; S.amplop = s.amplop || []; S.galeri = s.galeri || [];
-    var LATAR_OK = ['klasik', 'gradasi', 'bunga', 'damask', 'salib'];
-    $('app').setAttribute('data-latar', LATAR_OK.indexOf(s.latar) > -1 ? s.latar : 'klasik');
     var pria = c.panggilan_pria || (c.nama_mempelai_pria || '').split(' ')[0] || '', wanita = c.panggilan_wanita || (c.nama_mempelai_wanita || '').split(' ')[0] || '';
     document.title = 'Sakramen Perkawinan — ' + pria + ' & ' + wanita;
     setT('cvPria', pria); setT('cvWanita', wanita);

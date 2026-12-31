@@ -80,7 +80,7 @@
       didParseCell: function (h) { if (h.section === 'body' && h.column.index === 4) { var w = warna[h.cell.raw]; if (w) h.cell.styles.textColor = w; } },
       didDrawPage: function (h) {
         doc.setFontSize(8); doc.setTextColor(122, 115, 107); doc.setFont('helvetica', 'normal');
-        doc.text('@pacebenndesain', 14, H - 7); doc.text('Halaman ' + doc.internal.getNumberOfPages(), W - 14, H - 7, { align: 'right' });
+        doc.text('@pacebennskil', 14, H - 7); doc.text('Halaman ' + doc.internal.getNumberOfPages(), W - 14, H - 7, { align: 'right' });
       }
     });
     doc.save(namaBerkas('pdf'));

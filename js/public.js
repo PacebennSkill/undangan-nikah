@@ -96,7 +96,7 @@
 
     // musik
     S.tracks = c.musik || [];
-    $('player').hidden = !S.tracks.length;
+    $('player').hidden = true; // pemutar besar disembunyikan; tamu memakai tombol musik melayang (fab)
     if (S.tracks.length) { if (!audio) initAudio(); $('trackTitle').textContent = trackName(S.ti); }
 
     // status aktif
@@ -148,7 +148,7 @@
   function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + U.pad(s % 60); }
   function setPlayIcon(playing) {
     $('btnPlay').innerHTML = ic(playing ? 'pause' : 'play');
-    $('fab').innerHTML = ic(playing ? 'volume' : 'volume_off'); $('fab').classList.toggle('playing', playing);
+    $('fab').innerHTML = ic('music'); $('fab').classList.toggle('playing', playing);
   }
   function initAudio() {
     audio = new Audio(); audio.preload = 'none';
@@ -174,7 +174,11 @@
     document.body.classList.remove('locked');
     if (S.tracks.length) { $('fab').hidden = false; play(); }
     observeReveal();
-    var t = $('verse'); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    // Setelah dibuka: nama tamu dipindah ke atas ayat agar tetap terlihat, dan tombol Buka Undangan disembunyikan.
+    var v = $('verse'), pill = document.querySelector('.guest-pill');
+    if (pill && v) v.insertBefore(pill, v.firstChild);
+    $('btnOpen').hidden = true;
+    var t = pill || v; if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
 
   /* ---------- salin nomor ---------- */

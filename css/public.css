@@ -57,6 +57,7 @@ body.locked .hero.ornament { height: min(200px, 22dvh); }
 .hero.ornament .fade { display: none; }
 .hero.small img { height: 256px; }
 .guest-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 9999px; background: #fff; border: 1px solid var(--linen); box-shadow: var(--shadow); margin-bottom: 16px; font-size: 12px; color: var(--taupe); max-width: 100%; }
+#verse > .guest-pill { display: flex; width: max-content; margin: 0 auto 20px; scroll-margin-top: 24px; }
 .guest-pill .ic { color: var(--gold); width: 16px; height: 16px; }
 .guest-pill strong { font-weight: 500; color: var(--charcoal); overflow-wrap: anywhere; }
 .open-btn { padding: 12px 24px; }
@@ -183,7 +184,7 @@ body.locked .hero.ornament { height: min(200px, 22dvh); }
 .closing .hero { margin-bottom: 24px; }
 .closing .muted { font-size: 12px; margin: 4px 0 20px; }
 .blessing { font-size: 22px; font-style: italic; color: var(--gold); }
-.foot { display: flex; justify-content: center; padding: 16px 24px 28px; font-size: 10px; font-style: italic; color: var(--taupe); }
+.foot { position: fixed; left: 12px; bottom: 10px; z-index: 40; margin: 0; padding: 0; font-size: 7px; font-style: italic; color: var(--taupe); opacity: .4; pointer-events: none; }
 
 /* FAB musik */
 .fab { position: fixed; z-index: 50; right: max(16px, calc(50% - 260px + 16px)); bottom: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: #fff; border: 0; box-shadow: 0 6px 20px rgba(158, 123, 58, .4); display: flex; align-items: center; justify-content: center; }
